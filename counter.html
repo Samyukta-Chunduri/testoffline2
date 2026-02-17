@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <span id="sp"></span>
+    <button id="dec" onclick="dec()">previous</button>
+    <button id="inc" onclick="inc()">next</button>
+    <script>
+        if(document.getElementById("sp").innerText!=0)
+        { 
+            document.getElementById("sp").innerHTML=0;  
+        } 
+        else
+        {
+            
+            document.getElementById("sp").innerHTML=window.localStorage.getItem("count");
+        }
+        function inc()
+        {
+            let a=window.localStorage.getItem("count");
+            a++;
+            document.getElementById("sp").innerText=a;
+            window.localStorage.setItem("count",JSON.stringify(a));
+        }
+        function dec()
+        {
+            let a=window.localStorage.getItem("count");
+            a--;
+            document.getElementById("sp").innerText=a;
+            window.localStorage.setItem("count",JSON.stringify(a));
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="in">
+    <button id="addtask" onclick="addtask()">add task</button>
+    <ul id="listoftasks">
+    </ul>
+    <script>
+        var todos=[];
+        function addtask()
+        {
+            let onetodo=document.getElementById("in").value;
+            todos.push(document.getElementById("in").value);
+            window.localStorage.setItem("todos",JSON.stringify(todos));
+
+            let nli=document.createElement("li");
+            
+            let tasko=document.createElement("b");
+            tasko.innerText=document.getElementById("in").value;
+            nli.appendChild(tasko);
+
+            let del=document.createElement("button");
+            del.innerHTML="delete";
+            del.addEventListener("click",function(){
+                nli.remove();
+                todos.pop(onetodo);
+                window.localStorage.setItem("todos",JSON.stringify(todos));
+                
+            });
+            nli.appendChild(del)
+
+            document.getElementById("listoftasks").appendChild(nli);  
+
+        }
+        
+   
+    
+    </script>
+</body>
+</html>
